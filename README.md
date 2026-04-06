@@ -1,4 +1,4 @@
-# Data Hunter
+# Web Extracting
 
 Web content extraction skill for Claude Code. Extracts web pages as clean markdown files with dynamic page support, ad filtering, and multi-tier extraction strategy.
 
