@@ -1,0 +1,124 @@
+# Page analyzer configuration (determines tier routing)
+analyzer:
+  timeout: 10
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+  cloudflare_indicators:
+    - "cf-mitigated"
+    - "checking your browser"
+    - "just a moment"
+    - "please wait"
+    - "cf-browser-verification"
+    - "ray id"
+  captcha_indicators:
+    - "captcha"
+    - "hcaptcha"
+    - "recaptcha"
+    - "grecaptcha"
+    - "cf-turnstile"
+    - "challenge-platform"
+  js_render_indicators:
+    - '<div id="app">'
+    - '<div id="root">'
+    - "__NEXT_DATA__"
+    - "__NUXT__"
+    - "ng-app"
+    - "data-react-root"
+
+extraction:
+  min_text_length: 25
+  keep_all_images: true
+  content_selectors: []
+  remove_selectors:
+    # Ads
+    - ".ad"
+    - ".ads"
+    - ".advertisement"
+    - "[class*='ad-container']"
+    - "[class*='advert']"
+    - "[id*='ad-']"
+    - "[id*='google_ads']"
+    - "[class*='google-ad']"
+    - "[class*='sponsored']"
+    - "[class*='promotion']"
+    - "ins.adsbygoogle"
+    # Sidebar & navigation noise
+    - ".sidebar"
+    - "[class*='sidebar']"
+    - "aside"
+    - "nav"
+    - "footer"
+    - "header"
+    # Related / recommended content
+    - ".related-posts"
+    - ".related-articles"
+    - ".related-content"
+    - ".recommendations"
+    - "[class*='related-']"
+    - "[class*='recommend']"
+    - "[class*='also-read']"
+    - "[class*='you-may-also']"
+    - "[class*='trending']"
+    # Popups & overlays
+    - ".newsletter-signup"
+    - "[class*='newsletter']"
+    - ".social-share"
+    - "[class*='social-share']"
+    - "[class*='share-button']"
+    - ".comments-section"
+    - "#comments"
+    - ".popup-overlay"
+    - "[class*='popup']"
+    - "[class*='modal-overlay']"
+    - ".cookie-banner"
+    - "[class*='cookie']"
+    - "[class*='consent-banner']"
+    - "[class*='gdpr']"
+    # Paywall
+    - ".paywall-overlay"
+    - "[class*='paywall']"
+    - "[class*='subscribe-wall']"
+    - "[class*='premium-wall']"
+    # Misc noise
+    - "[class*='breadcrumb']"
+    - "[class*='pagination']"
+    - "script"
+    - "style"
+    - "noscript"
+
+interaction:
+  scroll_enabled: false
+  max_scrolls: 50
+  scroll_delay_ms: 2000
+  load_more_selectors:
+    - "button:has-text('Load more')"
+    - "button:has-text('Show more')"
+    - "a:has-text('Load more')"
+    - "a:has-text('Show more')"
+    - "[class*='load-more']"
+    - "[class*='show-more']"
+    - "[class*='loadMore']"
+  expand_selectors:
+    - "button:has-text('Read more')"
+    - "button:has-text('Show full article')"
+    - "button:has-text('展开')"
+    - "button:has-text('阅读全文')"
+    - "a:has-text('Read more')"
+    - "[class*='expand']"
+    - "[class*='read-more']"
+    - "[class*='show-full']"
+    - "details > summary"
+  pagination_enabled: false
+  pagination_max_pages: 10
+  pagination_next_selector: "a.next, a[rel='next'], .pagination a:last-child, a[aria-label='Next']"
+
+output:
+  directory: "./output"
+  filename_template: "{domain}_{timestamp}.md"
+  include_metadata: true
+  image_handling: "link"
+  video_handling: "link"
+
+robots:
+  user_agent: "DataHunter"
+  respect_robots_txt: true
+  request_timeout: 10
